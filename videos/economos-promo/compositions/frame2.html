@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <template>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #ffffff;
+          font-family: 'DM Sans', sans-serif;
+          color: #1e2025;
+        }
+        #sidebar {
+          position: absolute;
+          left: 0; top: 0; bottom: 0;
+          width: 220px;
+          background: #1e2025;
+          padding: 32px 20px;
+          z-index: 2;
+        }
+        #sidebar-logo {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 20px;
+          font-weight: 700;
+          color: #ffffff;
+          letter-spacing: -0.02em;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 48px;
+        }
+        #sidebar-icon {
+          width: 32px; height: 32px;
+          border-radius: 8px;
+          background: #ca8a04;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 16px;
+          color: #1e2025;
+        }
+        .nav-item {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 14px;
+          font-weight: 500;
+          color: rgba(255,255,255,0.5);
+          padding: 10px 12px;
+          border-radius: 8px;
+          margin-bottom: 4px;
+          letter-spacing: 0.02em;
+        }
+        .nav-item.active {
+          color: #ca8a04;
+          background: rgba(202,138,4,0.1);
+        }
+        #main-area {
+          position: absolute;
+          left: 220px; top: 0; right: 0; bottom: 0;
+          padding: 40px 48px 32px;
+          overflow: hidden;
+        }
+        #dashboard-header {
+          margin-bottom: 28px;
+        }
+        #dashboard-header h2 {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 32px;
+          font-weight: 600;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+          color: #1e2025;
+          margin: 0;
+        }
+        #dashboard-header .eyebrow {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #ca8a04;
+          margin-bottom: 6px;
+        }
+        .stat-row {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 32px;
+        }
+        .stat-card {
+          flex: 1;
+          background: rgba(202,138,4,0.04);
+          border: 1.5px solid rgba(202,138,4,0.2);
+          border-radius: 14px;
+          padding: 20px 24px;
+        }
+        .stat-card .label {
+          font-size: 13px;
+          font-weight: 500;
+          color: #9A9A9A;
+          margin-bottom: 4px;
+          letter-spacing: 0.03em;
+        }
+        .stat-card .value {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 36px;
+          font-weight: 700;
+          line-height: 1;
+          color: #ca8a04;
+        }
+        .stat-card .value .currency {
+          font-size: 22px;
+          font-weight: 600;
+        }
+        #chart-area {
+          margin-bottom: 28px;
+        }
+        #chart-area svg {
+          width: 100%;
+          height: 100px;
+        }
+        #chart-line {
+          fill: none;
+          stroke: #059669;
+          stroke-width: 2.5;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+        .asset-grid {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 12px;
+          margin-bottom: 0;
+        }
+        .asset-card {
+          background: rgba(202,138,4,0.04);
+          border: 1.5px solid rgba(202,138,4,0.2);
+          border-radius: 12px;
+          padding: 14px 16px;
+        }
+        .asset-card .ticker {
+          font-family: 'DM Mono', monospace;
+          font-size: 14px;
+          font-weight: 500;
+          color: #1e2025;
+          margin-bottom: 2px;
+        }
+        .asset-card .price {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 18px;
+          font-weight: 700;
+          color: #1e2025;
+        }
+        .asset-card .signal {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          font-size: 11px;
+          font-weight: 600;
+          padding: 3px 10px;
+          border-radius: 100px;
+          margin-top: 6px;
+        }
+        .signal.buy {
+          background: rgba(5,150,105,0.12);
+          color: #059669;
+        }
+        .signal.hold {
+          background: rgba(154,154,154,0.12);
+          color: #9A9A9A;
+        }
+        .signal.sell {
+          background: rgba(220,38,38,0.12);
+          color: #dc2626;
+        }
+        #chat-bubble {
+          position: absolute;
+          right: 32px;
+          bottom: 32px;
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+          background: #1e2025;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 24px;
+          color: #ca8a04;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+          cursor: pointer;
+          z-index: 5;
+        }
+        #chat-glow {
+          position: absolute;
+          right: 32px;
+          bottom: 32px;
+          width: 64px;
+          height: 64px;
+          border-radius: 50%;
+          background: rgba(202,138,4,0.2);
+          filter: blur(16px);
+          z-index: 4;
+        }
+        #tagline-bar {
+          position: absolute;
+          right: 48px;
+          bottom: 28px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 14px;
+          font-weight: 400;
+          color: #9A9A9A;
+          z-index: 3;
+        }
+        #tagline-bar strong {
+          color: #1e2025;
+          font-weight: 600;
+        }
+        .layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+      </style>
+
+      <div data-hf-id="hf-2x7q" id="root" data-composition-id="frame2" data-start="0" data-width="1920" data-height="1080" data-duration="8.95">
+        <div data-hf-id="hf-tt77" id="sidebar">
+          <div data-hf-id="hf-tfr5" id="sidebar-logo">
+            <span data-hf-id="hf-jp4x" id="sidebar-icon">📈</span>
+            <span data-hf-id="hf-rq2a">ECONOMOS</span>
+          </div>
+          <div data-hf-id="hf-ryez" class="nav-item active">Dashboard</div>
+          <div data-hf-id="hf-w2vm" class="nav-item">Activos</div>
+          <div data-hf-id="hf-giz9" class="nav-item">Noticias</div>
+          <div data-hf-id="hf-dtln" class="nav-item">IA Chat</div>
+          <div data-hf-id="hf-7b94" class="nav-item" style="margin-top:auto;position:absolute;bottom:32px;left:20px;right:20px;">Perfil</div>
+        </div>
+
+        <div data-hf-id="hf-98gg" id="main-area">
+          <div data-hf-id="hf-9ysb" id="dashboard-header">
+            <div data-hf-id="hf-3thp" class="eyebrow">Panel de control</div>
+            <h2 data-hf-id="hf-0j6q">Tu cartera centralizada</h2>
+          </div>
+
+          <div data-hf-id="hf-gprm" class="stat-row" id="stat-row">
+            <div data-hf-id="hf-wy57" class="stat-card" id="stat-liquidez">
+              <div data-hf-id="hf-e3nr" class="label">Liquidez Total</div>
+              <div data-hf-id="hf-uvca" class="value"><span data-hf-id="hf-ava8" class="currency">€</span>284.500</div>
+            </div>
+            <div data-hf-id="hf-vjj3" class="stat-card" id="stat-favoritos">
+              <div data-hf-id="hf-6ipl" class="label">Favoritos</div>
+              <div data-hf-id="hf-hs5g" class="value">12</div>
+            </div>
+            <div data-hf-id="hf-9192" class="stat-card" id="stat-bancos">
+              <div data-hf-id="hf-bue6" class="label">Bancos Vinculados</div>
+              <div data-hf-id="hf-89dp" class="value">4</div>
+            </div>
+          </div>
+
+          <div data-hf-id="hf-98wv" id="chart-area">
+            <svg data-hf-id="hf-l5iv" viewBox="0 0 1550 100" preserveAspectRatio="none">
+              <path data-hf-id="hf-7jvi" id="chart-line" d="M0,70 C100,72 200,65 300,55 C400,45 500,50 600,35 C700,20 800,30 900,25 C1000,20 1100,30 1200,15 C1300,5 1400,8 1550,10" />
+            </svg>
+          </div>
+
+          <div data-hf-id="hf-wzki" class="asset-grid" id="asset-grid">
+            <div data-hf-id="hf-ayma" class="asset-card" id="asset-aapl">
+              <div data-hf-id="hf-dg7w" class="ticker">AAPL</div>
+              <div data-hf-id="hf-ycb2" class="price">$218.40</div>
+              <div data-hf-id="hf-3ol7" class="signal buy">↑ COMPRAR</div>
+            </div>
+            <div data-hf-id="hf-ln89" class="asset-card" id="asset-btc">
+              <div data-hf-id="hf-073x" class="ticker">BTC</div>
+              <div data-hf-id="hf-j491" class="price">$67.230</div>
+              <div data-hf-id="hf-c5iz" class="signal buy">↑ COMPRAR</div>
+            </div>
+            <div data-hf-id="hf-41fw" class="asset-card" id="asset-voo">
+              <div data-hf-id="hf-vtqa" class="ticker">VOO</div>
+              <div data-hf-id="hf-1obq" class="price">$524.15</div>
+              <div data-hf-id="hf-jigt" class="signal hold">→ MANTENER</div>
+            </div>
+            <div data-hf-id="hf-zrqu" class="asset-card" id="asset-msft">
+              <div data-hf-id="hf-mqhs" class="ticker">MSFT</div>
+              <div data-hf-id="hf-r0qv" class="price">$435.80</div>
+              <div data-hf-id="hf-ydbv" class="signal sell">↓ VENDER</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-0mhj" id="chat-glow"></div>
+        <div data-hf-id="hf-0pmo" id="chat-bubble">✦</div>
+        <div data-hf-id="hf-bzm9" id="tagline-bar"><strong data-hf-id="hf-ymyd">EconomIA</strong> · responde al instante</div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        var sidebarTargets = ["#sidebar-logo", ".nav-item"];
+        tl.fromTo("#sidebar", { x: -220 }, { x: 0, duration: 0.6, ease: "power3.out" }, 0);
+        tl.fromTo("#sidebar-logo", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.15);
+        tl.fromTo(".nav-item", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out", stagger: 0.08 }, 0.3);
+        tl.fromTo("#dashboard-header", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.8);
+
+        tl.fromTo("#stat-liquidez", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.5);
+        tl.fromTo("#stat-favoritos", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.7);
+        tl.fromTo("#stat-bancos", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.9);
+
+        tl.fromTo("#chart-line", { strokeDashoffset: 1600, strokeDasharray: 1600 }, { strokeDashoffset: 0, duration: 1.2, ease: "power3.inOut" }, 2.2);
+
+        tl.fromTo("#asset-aapl", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.5);
+        tl.fromTo("#asset-btc", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.7);
+        tl.fromTo("#asset-voo", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.9);
+        tl.fromTo("#asset-msft", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.1);
+
+        tl.fromTo("#chat-bubble", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 5.0);
+        tl.fromTo("#chat-glow", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1.5, duration: 0.5, ease: "power3.out" }, 5.0);
+        tl.fromTo("#tagline-bar", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.3);
+
+        tl.to("#chat-glow", { scale: 1.8, opacity: 0.6, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 5.6);
+
+        window.__timelines["frame2"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

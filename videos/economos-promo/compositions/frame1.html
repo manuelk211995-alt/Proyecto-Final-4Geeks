@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <template>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #1e2025;
+          font-family: 'DM Sans', sans-serif;
+          color: #ffffff;
+        }
+        .icon {
+          position: absolute;
+          width: 72px;
+          height: 72px;
+          border-radius: 50%;
+          border: 1.5px solid rgba(255,255,255,0.12);
+          background: rgba(255,255,255,0.04);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 28px;
+          color: rgba(255,255,255,0.3);
+        }
+        .icon-label {
+          position: absolute;
+          bottom: -28px;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 11px;
+          font-weight: 500;
+          color: rgba(255,255,255,0.25);
+          letter-spacing: 0.06em;
+          white-space: nowrap;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .scene-text {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+          pointer-events: none;
+        }
+        .scene-text h3 {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 42px;
+          font-weight: 500;
+          line-height: 1.3;
+          letter-spacing: -0.02em;
+          color: #8a8f98;
+          margin: 0;
+        }
+        .scene-text h2 {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 52px;
+          font-weight: 600;
+          line-height: 1.15;
+          letter-spacing: -0.02em;
+          color: #8a8f98;
+          margin: 0;
+        }
+        .scene-text h1 {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 80px;
+          font-weight: 700;
+          line-height: 1.08;
+          letter-spacing: -0.02em;
+          color: #dc2626;
+          margin: 0;
+        }
+        .scene-text .line {
+          opacity: 0;
+          margin: 8px 0;
+        }
+        .layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        #scene1, #scene2, #scene3 {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+
+      <div data-hf-id="hf-x37s" id="root" data-composition-id="frame1" data-start="0" data-width="1920" data-height="1080" data-duration="6.2">
+        <div data-hf-id="hf-0a4o" id="scene1" class="layer">
+          <div data-hf-id="hf-3ju5" class="icon" id="icon-platform" style="left:240px; top:260px;">◉<span data-hf-id="hf-1d1j" class="icon-label">PLATAFORMAS</span></div>
+          <div data-hf-id="hf-x522" class="icon" id="icon-news" style="left:520px; top:180px;">◎<span data-hf-id="hf-1lqj" class="icon-label">NOTICIAS</span></div>
+          <div data-hf-id="hf-lo4i" class="icon" id="icon-data" style="left:740px; top:340px;">◇<span data-hf-id="hf-7an6" class="icon-label">DATOS</span></div>
+          <div data-hf-id="hf-2ghp" class="scene-text" id="text-q">
+            <h3 data-hf-id="hf-ube0">¿Múltiples plataformas?</h3>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-b5mb" id="scene2" class="layer">
+          <div data-hf-id="hf-hhb9" class="icon" id="icon-market" style="left:380px; top:580px;">▤<span data-hf-id="hf-60jd" class="icon-label">MERCADOS</span></div>
+          <div data-hf-id="hf-r5fg" class="icon" id="icon-bank" style="left:900px; top:200px;">▢<span data-hf-id="hf-vn63" class="icon-label">BANCOS</span></div>
+          <div data-hf-id="hf-v7zu" class="icon" id="icon-portfolio" style="left:1100px; top:460px;">○<span data-hf-id="hf-9g7m" class="icon-label">CARTERAS</span></div>
+          <div data-hf-id="hf-9p02" class="icon" id="icon-alert" style="left:1300px; top:280px;">△<span data-hf-id="hf-8dtf" class="icon-label">ALERTAS</span></div>
+          <div data-hf-id="hf-rjn6" class="icon" id="icon-more" style="left:600px; top:720px;">▽<span data-hf-id="hf-25ed" class="icon-label">ANÁLISIS</span></div>
+          <div data-hf-id="hf-s18m" class="scene-text" id="text-scatter">
+            <h2 data-hf-id="hf-r0ds" class="line" id="line1">Noticias dispersas.</h2>
+            <h2 data-hf-id="hf-kb18" class="line" id="line2">Datos sin contexto.</h2>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-77ia" id="scene3" class="layer">
+          <div data-hf-id="hf-bvsk" class="scene-text" id="text-pain">
+            <h1 data-hf-id="hf-6czt">Es agotador.</h1>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#icon-platform", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.1);
+        tl.fromTo("#icon-news", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.25);
+        tl.fromTo("#icon-data", { opacity: 0, scale: 0.6, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.4);
+        tl.fromTo("#text-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+        tl.to("#scene1", { opacity: 0, duration: 0.3, ease: "power2.out" }, 1.9);
+        tl.set("#scene1", { visibility: "hidden" }, 2.0);
+
+        tl.set("#scene2", { opacity: 1, visibility: "visible" }, 2.0);
+        tl.fromTo("#icon-market", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.1);
+        tl.fromTo("#icon-bank", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.2);
+        tl.fromTo("#icon-portfolio", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.35);
+        tl.fromTo("#icon-alert", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.5);
+        tl.fromTo("#icon-more", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.6);
+        tl.fromTo("#line1", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.5);
+        tl.fromTo("#line2", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.9);
+        tl.to("#scene2", { opacity: 0, duration: 0.3, ease: "power2.out" }, 4.4);
+        tl.set("#scene2", { visibility: "hidden" }, 4.5);
+
+        tl.set("#scene3", { opacity: 1, visibility: "visible" }, 4.5);
+        tl.fromTo("#text-pain", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 4.6);
+
+        window.__timelines["frame1"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "provider": "edge-tts",
+  "voice": "es-ES-AlvaroNeural",
+  "lines": [
+    {
+      "index": 0,
+      "frame": 1,
+      "text": "Gestionar múltiples plataformas, noticias dispersas y datos sin contexto… es agotador.",
+      "file": ".media/audio/voice/vo_line_01.wav",
+      "duration": 6.168,
+      "start": 0.0,
+      "end": 6.168
+    },
+    {
+      "index": 1,
+      "frame": 2,
+      "text": "Economos centraliza tu cartera: mercados con señales de trading, gestión de liquidez, noticias y un asesor IA que responde al instante.",
+      "file": ".media/audio/voice/vo_line_02.wav",
+      "duration": 8.952,
+      "start": 6.168,
+      "end": 15.12
+    },
+    {
+      "index": 2,
+      "frame": 3,
+      "text": "Más de ochenta activos, señales diarias y un chat con inteligencia artificial para mejores decisiones.",
+      "file": ".media/audio/voice/vo_line_03.wav",
+      "duration": 6.6,
+      "start": 15.12,
+      "end": 21.72
+    },
+    {
+      "index": 3,
+      "frame": 4,
+      "text": "Economos. Tu cartera más inteligente. Empieza hoy, es gratis.",
+      "file": ".media/audio/voice/vo_line_04.wav",
+      "duration": 6.816,
+      "start": 21.72,
+      "end": 28.536
+    }
+  ],
+  "bgm": null,
+  "sfx": [],
+  "total_voice_duration": 28.536,
+  "total_duration": 28.55
+}

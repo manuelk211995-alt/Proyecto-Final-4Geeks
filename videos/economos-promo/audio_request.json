@@ -1,0 +1,29 @@
+{
+  "provider": "kokoro",
+  "speed": 1,
+  "lines": [
+    {
+      "id": "01",
+      "text": "Gestionar tus inversiones entre múltiples plataformas, noticias dispersas y datos sin contexto… puede ser agotador."
+    },
+    {
+      "id": "02",
+      "text": "Economos lo centraliza todo: mercados en tiempo real con señales de trading, gestión de liquidez por banco, noticias financieras actualizadas y un asesor IA que responde tus preguntas al instante."
+    },
+    {
+      "id": "03",
+      "text": "Más de ochenta activos entre stocks, ETFs, fondos y crypto. Señales diarias y un chat con inteligencia artificial para tomar mejores decisiones."
+    },
+    {
+      "id": "04",
+      "text": "Economos. Tu cartera, más inteligente. Empieza hoy — es gratis."
+    }
+  ],
+  "bgm": {
+    "mode": "retrieve",
+    "query": "corporate-tech",
+    "blob": "Economos centraliza tu cartera, mercados, noticias y un asesor IA en un solo lugar.",
+    "arc": "PAS — Pain → Agitation → Solution → Proof → CTA"
+  },
+  "voice": "am_michael"
+}

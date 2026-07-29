@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head><meta charset="UTF-8"></head>
+  <body>
+    <template>
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@500&display=swap');
+        #root {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          overflow: hidden;
+          background: #f3f4f6;
+          font-family: 'DM Sans', sans-serif;
+          color: #1e2025;
+        }
+        #root > div {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        .content {
+          position: absolute;
+          left: 80px;
+          right: 80px;
+          top: 140px;
+          bottom: 80px;
+        }
+        .title-block {
+          margin-bottom: 60px;
+        }
+        .title-block .eyebrow {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 13px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: #ca8a04;
+          margin-bottom: 6px;
+        }
+        .title-block h2 {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 56px;
+          font-weight: 600;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+          color: #1e2025;
+          margin: 0;
+        }
+        .asset-types {
+          display: flex;
+          gap: 24px;
+          justify-content: center;
+          margin-bottom: 56px;
+        }
+        .asset-type {
+          text-align: center;
+        }
+        .asset-type .icon-box {
+          width: 80px;
+          height: 80px;
+          border-radius: 16px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin: 0 auto 12px;
+          font-size: 32px;
+        }
+        .asset-type .name {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 18px;
+          font-weight: 600;
+          color: #1e2025;
+          margin-bottom: 4px;
+        }
+        .asset-type .count {
+          font-family: 'DM Mono', monospace;
+          font-size: 24px;
+          font-weight: 500;
+          color: #ca8a04;
+        }
+        .badge-row {
+          display: flex;
+          gap: 20px;
+          justify-content: center;
+          margin-bottom: 56px;
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 18px;
+          font-weight: 600;
+          padding: 12px 28px;
+          border-radius: 100px;
+        }
+        .badge.buy {
+          background: rgba(5,150,105,0.12);
+          color: #059669;
+        }
+        .badge.hold {
+          background: rgba(154,154,154,0.15);
+          color: #6b7280;
+        }
+        .badge.sell {
+          background: rgba(220,38,38,0.12);
+          color: #dc2626;
+        }
+        .chat-card {
+          background: #ffffff;
+          border: 1.5px solid rgba(202,138,4,0.2);
+          border-radius: 14px;
+          padding: 32px 40px;
+          max-width: 800px;
+          margin: 0 auto;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+        .chat-card .avatar {
+          width: 52px;
+          height: 52px;
+          border-radius: 50%;
+          background: #1e2025;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 22px;
+          color: #ca8a04;
+          flex-shrink: 0;
+        }
+        .chat-card .bubble {
+          flex: 1;
+        }
+        .chat-card .bubble .text {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 18px;
+          font-weight: 400;
+          color: #1e2025;
+          margin-bottom: 4px;
+        }
+        .chat-card .bubble .sub {
+          font-size: 14px;
+          color: #9A9A9A;
+        }
+        .chat-card .star {
+          font-size: 28px;
+          color: #ca8a04;
+        }
+        .footer-text {
+          text-align: center;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 22px;
+          font-weight: 500;
+          color: #1e2025;
+          margin-top: 32px;
+        }
+        .footer-text span {
+          color: #ca8a04;
+        }
+        .layer {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        #scene1, #scene2, #scene3 {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        #scene1 .content { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
+        #scene2 { display: flex; align-items: center; justify-content: center; }
+        #scene3 { display: flex; align-items: center; justify-content: center; }
+      </style>
+
+      <div data-hf-id="hf-6ioz" id="root" data-composition-id="frame3" data-start="0" data-width="1920" data-height="1080" data-duration="6.6">
+        <div data-hf-id="hf-b2uc" id="scene1">
+          <div data-hf-id="hf-mcm7" class="content">
+            <div data-hf-id="hf-av0j" class="title-block" style="text-align:center;">
+              <div data-hf-id="hf-vqc4" class="eyebrow">Cobertura total</div>
+              <h2 data-hf-id="hf-7c8h">80+ Activos</h2>
+            </div>
+            <div data-hf-id="hf-reby" class="asset-types" id="asset-types">
+              <div data-hf-id="hf-avwt" class="asset-type" id="type-stocks">
+                <div data-hf-id="hf-a5lb" class="icon-box" style="background:rgba(59,130,246,0.1);">📊</div>
+                <div data-hf-id="hf-pytq" class="name">Stocks</div>
+                <div data-hf-id="hf-kkon" class="count">20</div>
+              </div>
+              <div data-hf-id="hf-lh1a" class="asset-type" id="type-etfs">
+                <div data-hf-id="hf-su5u" class="icon-box" style="background:rgba(5,150,105,0.1);">📈</div>
+                <div data-hf-id="hf-iopn" class="name">ETFs</div>
+                <div data-hf-id="hf-mk7s" class="count">25</div>
+              </div>
+              <div data-hf-id="hf-8b0s" class="asset-type" id="type-funds">
+                <div data-hf-id="hf-7i80" class="icon-box" style="background:rgba(249,115,22,0.1);">🏦</div>
+                <div data-hf-id="hf-hyge" class="name">Fondos</div>
+                <div data-hf-id="hf-f390" class="count">18</div>
+              </div>
+              <div data-hf-id="hf-itwj" class="asset-type" id="type-crypto">
+                <div data-hf-id="hf-xngo" class="icon-box" style="background:rgba(168,85,247,0.1);">₿</div>
+                <div data-hf-id="hf-8wrw" class="name">Crypto</div>
+                <div data-hf-id="hf-js2l" class="count">22</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-jqq7" id="scene2">
+          <div data-hf-id="hf-7dm4" style="text-align:center;">
+            <div data-hf-id="hf-pbki" class="badge-row" id="badge-row">
+              <div data-hf-id="hf-5a96" class="badge buy" id="badge-buy">↑ COMPRAR</div>
+              <div data-hf-id="hf-exe1" class="badge hold" id="badge-hold">→ MANTENER</div>
+              <div data-hf-id="hf-q55w" class="badge sell" id="badge-sell">↓ VENDER</div>
+            </div>
+            <div data-hf-id="hf-az0t" style="font-family:'DM Sans',sans-serif;font-size:18px;font-weight:500;color:#9A9A9A;">Señales diarias para cada activo</div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-fsm6" id="scene3">
+          <div data-hf-id="hf-lfd3" style="text-align:center; width:100%; display:flex; flex-direction:column; align-items:center;">
+            <div data-hf-id="hf-h6os" class="chat-card" id="chat-card">
+              <div data-hf-id="hf-vto7" class="avatar">✦</div>
+              <div data-hf-id="hf-fw1m" class="bubble">
+                <div data-hf-id="hf-qgs4" class="text">¿Qué te interesa hoy?</div>
+                <div data-hf-id="hf-zc6a" class="sub">Pregunta a EconomIA sobre tu cartera</div>
+              </div>
+              <div data-hf-id="hf-hk9c" class="star">✨</div>
+            </div>
+            <div data-hf-id="hf-akii" class="footer-text" id="footer-text">
+              para <span data-hf-id="hf-p1gw">mejores decisiones</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#scene1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0);
+        tl.fromTo("#scene1 .eyebrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.2);
+        tl.fromTo("#scene1 h2", { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.5);
+        tl.fromTo("#type-stocks", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)" }, 0.9);
+        tl.fromTo("#type-etfs", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)" }, 1.1);
+        tl.fromTo("#type-funds", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)" }, 1.3);
+        tl.fromTo("#type-crypto", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.2)" }, 1.5);
+        tl.to("#scene1", { opacity: 0, duration: 0.3, ease: "power2.out" }, 2.4);
+        tl.set("#scene1", { visibility: "hidden" }, 2.5);
+
+        tl.set("#scene2", { opacity: 1, visibility: "visible" }, 2.5);
+        tl.fromTo("#badge-buy", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.6);
+        tl.fromTo("#badge-hold", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.9);
+        tl.fromTo("#badge-sell", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 3.2);
+        tl.fromTo("#scene2 > div > div:last-child", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.6);
+        tl.to("#scene2", { opacity: 0, duration: 0.3, ease: "power2.out" }, 4.9);
+        tl.set("#scene2", { visibility: "hidden" }, 5.0);
+
+        tl.set("#scene3", { opacity: 1, visibility: "visible" }, 5.0);
+        tl.fromTo("#chat-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.1);
+        tl.fromTo("#chat-card .avatar", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 5.2);
+        tl.fromTo("#chat-card .star", { opacity: 0, rotation: -180 }, { opacity: 1, rotation: 0, duration: 0.6, ease: "back.out(1.4)" }, 5.5);
+        tl.fromTo("#footer-text", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 5.8);
+
+        window.__timelines["frame3"] = tl;
+      </script>
+    </template>
+  </body>
+</html>
