@@ -1,0 +1,134 @@
+.statements-page {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.statements-main {
+  flex: 1;
+  margin-left: 220px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.statements-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 28px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.statements-topbar h2 { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.statements-topbar p  { font-size: 0.75rem; color: #6b7280; margin: 0; }
+
+.statements-content { flex: 1; padding: 24px 28px; }
+
+.st-upload {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.st-upload small { color: #6b7280; font-size: 0.72rem; width: 100%; }
+
+.st-btn {
+  background: #1e2025;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.st-btn-ghost {
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+.st-alert { border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; margin-bottom: 16px; }
+.st-alert.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.st-alert.info  { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+
+.st-empty { text-align: center; color: #6b7280; padding: 48px 0; }
+.st-empty h3 { font-size: 1rem; color: #1f2937; }
+
+.st-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; align-items: start; }
+
+.st-list { display: flex; flex-direction: column; gap: 8px; }
+
+.st-list-item {
+  position: relative;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 28px 10px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.st-list-item.active { border-color: #1e2025; box-shadow: 0 0 0 1px #1e2025; }
+.st-list-bank   { font-weight: 600; font-size: 0.85rem; }
+.st-list-period { font-size: 0.72rem; color: #6b7280; }
+
+.st-dot { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; }
+.st-dot.ok   { background: #16a34a; }
+.st-dot.fail { background: #dc2626; }
+.st-dot.warn { background: #d97706; }
+
+.st-detail { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px; }
+
+.st-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.st-detail-head h3 { font-size: 1rem; font-weight: 700; margin: 0; }
+.st-detail-head p  { font-size: 0.75rem; color: #6b7280; margin: 2px 0 0; }
+
+.st-reconcile {
+  margin: 14px 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-reconcile.ok   { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.st-reconcile.fail { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.st-reconcile.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+
+.st-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+.st-kpis div { background: #f9fafb; border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; }
+.st-kpis span   { font-size: 0.7rem; color: #6b7280; }
+.st-kpis strong { font-size: 0.95rem; }
+
+.st-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.st-table th { text-align: left; font-size: 0.7rem; color: #6b7280; font-weight: 600; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+.st-table td { padding: 8px; border-bottom: 1px solid #f3f4f6; }
+.st-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pos { color: #15803d; }
+.neg { color: #b91c1c; }
+
+@media (max-width: 900px) {
+  .statements-main { margin-left: 0; }
+  .st-layout { grid-template-columns: 1fr; }
+  .st-kpis { grid-template-columns: repeat(2, 1fr); }
+}

@@ -18,6 +18,7 @@ import { News } from "./pages/News";
 import { Markets } from "./pages/Markets";
 import { AIChat } from "./components/AIChat";
 import { Landing } from "./pages/Landing";
+import { Statements } from "./pages/Statements";
 
 
 export const router = createBrowserRouter(
@@ -40,6 +41,7 @@ export const router = createBrowserRouter(
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/markets" element={<Markets />} />
           <Route path="/news" element={<News />} />
+          <Route path="/statements" element={<Statements />} />
           <Route path="/demo"      element={<Demo />} />
           <Route path="/single/:theId" element={<Single />} />
       </Route>

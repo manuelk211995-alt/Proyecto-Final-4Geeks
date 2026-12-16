@@ -18,6 +18,8 @@ load_dotenv()
 
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
 NEWS_API_KEY   = os.getenv("NEWS_API_KEY", "").strip()
+# Modelo de Gemini para toda la app; se puede cambiar desde el .env sin tocar código
+GEMINI_MODEL   = os.getenv("GEMINI_MODEL", "gemini-3.5-flash").strip()
 
 api = Blueprint('api', __name__)
 CORS(api)
@@ -186,7 +188,7 @@ PREGUNTA:
     try:
         client   = get_client()
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model=GEMINI_MODEL,
             contents=prompt_completo
         )
         return jsonify({"answer": response.text}), 200

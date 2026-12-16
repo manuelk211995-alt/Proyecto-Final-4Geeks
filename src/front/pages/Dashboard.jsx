@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Sidebar } from "../components/Sidebar";
 import { AssetCard } from "../components/AssetCard";
 import { AIChat } from "../components/AIChat.jsx";
@@ -30,25 +30,20 @@ const today = () =>
     year: "numeric",
   });
 
-  
+const euros = (n) =>
+  new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n ?? 0);
 
-function generateFakeHistory(totalLiquidity, days = 14) {
-  const base  = totalLiquidity > 0 ? totalLiquidity : 5000;
-  const noise = base * 0.08;
-  const points = [];
-  let current  = base * 0.92;
+const fechaCorta = (iso) =>
+  iso ? new Date(`${iso}T00:00:00`).toLocaleDateString("es-ES", { day: "numeric", month: "short" }) : "—";
 
-  for (let i = 0; i < days; i++) {
-    current += (Math.random() - 0.4) * noise;
-    current  = Math.max(current, base * 0.5);
-    points.push(Math.round(current));
-  }
-  points[days - 1] = base;
-  return points;
-}
+const nombreMes = (yyyyMm) => {
+  const [y, m] = yyyyMm.split("-").map(Number);
+  return new Date(y, m - 1, 1).toLocaleDateString("es-ES", { month: "short", year: "2-digit" });
+};
 
-function MiniChart({ totalLiquidity }) {
-  const data = useMemo(() => generateFakeHistory(totalLiquidity), [totalLiquidity]);
+// Evolución real del saldo según el último extracto
+function MiniChart({ series }) {
+  const data = useMemo(() => series.map((p) => p.balance), [series]);
 
   const W = 560, H = 120, PAD = 8;
   const min  = Math.min(...data);
@@ -67,7 +62,12 @@ function MiniChart({ totalLiquidity }) {
   const isUp = data[data.length - 1] >= data[0];
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="chart-svg" aria-hidden="true">
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="chart-svg"
+      role="img"
+      aria-label={`Saldo del ${fechaCorta(series[0].date)} al ${fechaCorta(series[series.length - 1].date)}: de ${euros(data[0])} a ${euros(data[data.length - 1])}`}
+    >
       <defs>
         <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%"   stopColor={isUp ? "#16a34a" : "#dc2626"} stopOpacity="0.12" />
@@ -90,6 +90,49 @@ function MiniChart({ totalLiquidity }) {
         fill={isUp ? "#16a34a" : "#dc2626"}
       />
     </svg>
+  );
+}
+
+// Ingresos (verde) frente a gastos (rojo) de cada mes
+function MonthlyBars({ monthly }) {
+  const W = 560, H = 150, TOP = 8, BOTTOM = 22;
+  const max   = Math.max(1, ...monthly.flatMap((m) => [m.income, m.expenses]));
+  const slot  = W / monthly.length;
+  const barW  = Math.min(28, slot * 0.32);
+  const alto  = (v) => (v / max) * (H - TOP - BOTTOM);
+  const base  = H - BOTTOM;
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="bars-svg" role="img"
+         aria-label="Ingresos y gastos por mes">
+      <line x1="0" x2={W} y1={base} y2={base} stroke="#e5e7eb" />
+      {monthly.map((m, i) => {
+        const cx = slot * i + slot / 2;
+        return (
+          <g key={m.month}>
+            <rect x={cx - barW - 2} y={base - alto(m.income)} width={barW} height={alto(m.income)}
+                  rx="3" fill="#16a34a">
+              <title>{`${nombreMes(m.month)} · ingresos ${euros(m.income)}`}</title>
+            </rect>
+            <rect x={cx + 2} y={base - alto(m.expenses)} width={barW} height={alto(m.expenses)}
+                  rx="3" fill="#dc2626">
+              <title>{`${nombreMes(m.month)} · gastos ${euros(m.expenses)}`}</title>
+            </rect>
+            <text x={cx} y={H - 6} textAnchor="middle" className="bars-label">{nombreMes(m.month)}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function MovementRow({ t }) {
+  return (
+    <div className="mov-row">
+      <div className="mov-date">{fechaCorta(t.date)}</div>
+      <div className="mov-desc" title={t.description}>{t.description}</div>
+      <div className={`mov-amount ${t.amount < 0 ? "neg" : "pos"}`}>{euros(t.amount)}</div>
+    </div>
   );
 }
 
@@ -284,6 +327,7 @@ export function Dashboard() {
   const [loading,   setLoading]   = useState(true);
   const [favMap,    setFavMap]    = useState({});
   const [showModal, setShowModal] = useState(false);
+  const [summary,   setSummary]   = useState(null);   // resumen de los extractos bancarios
 
   const FEATURED = [
     { ticker: "AAPL",  name: "Apple",             type: "stock"  },
@@ -302,10 +346,11 @@ export function Dashboard() {
 
     const fetchAll = async () => {
       try {
-        const [profRes, favRes, walletRes] = await Promise.all([
+        const [profRes, favRes, walletRes, summaryRes] = await Promise.all([
           fetch(`${BASE}/api/profile`,  { headers }),
           fetch(`${BASE}/api/favorite`, { headers }),
           fetch(`${BASE}/api/wallet`,   { headers }),
+          fetch(`${BASE}/api/statements/summary`, { headers }),
         ]);
 
         if (profRes.status === 401) { navigate("/login"); return; }
@@ -313,6 +358,8 @@ export function Dashboard() {
         const profData   = await profRes.json();
         const favData    = await favRes.json();
         const walletData = await walletRes.json();
+        // Si el resumen falla, la cartera se sigue mostrando sin la parte de extractos
+        setSummary(summaryRes.ok ? await summaryRes.json() : null);
 
         const favList       = Array.isArray(favData) ? favData : [];
         const favsByTicker  = {};
@@ -358,6 +405,10 @@ export function Dashboard() {
   const totalLiquidity = wallet.reduce(
     (sum, bank) => sum + Number(bank.liquidity ?? 0), 0
   );
+
+  const latest    = summary?.has_data ? summary.latest : null;
+  const series    = summary?.balance_series ?? [];
+  const periodo   = latest ? `${fechaCorta(latest.period_start)} – ${fechaCorta(latest.period_end)}` : "";
 
   return (
     <div className="dash-wrap">
@@ -416,17 +467,81 @@ export function Dashboard() {
                 </div>
               </div>
 
+              {latest && (
+                <>
+                  <div className="section-title">
+                    Tus finanzas · {latest.bank_name || "Último extracto"} · {periodo}
+                  </div>
+
+                  <div className="row g-3 mb-4">
+                    <div className="col-md-4">
+                      <div className="stat-card">
+                        <div className="stat-icon stat-icon-in">+</div>
+                        <div className="stat-label">Ingresos</div>
+                        <div className="stat-value fin-pos">{euros(latest.income)}</div>
+                        <div className="stat-sub">Entradas del periodo</div>
+                      </div>
+                    </div>
+                    <div className="col-md-4">
+                      <div className="stat-card">
+                        <div className="stat-icon stat-icon-out">−</div>
+                        <div className="stat-label">Gastos</div>
+                        <div className="stat-value fin-neg">{euros(latest.expenses)}</div>
+                        <div className="stat-sub">Salidas del periodo</div>
+                      </div>
+                    </div>
+                    <div className="col-md-4">
+                      <div className="stat-card">
+                        <div className="stat-icon stat-icon-net">=</div>
+                        <div className="stat-label">Ahorro neto</div>
+                        <div className={`stat-value ${latest.net < 0 ? "fin-neg" : "fin-pos"}`}>
+                          {euros(latest.net)}
+                        </div>
+                        <div className="stat-sub">
+                          {latest.income > 0
+                            ? `${Math.round((latest.net / latest.income) * 100)}% de tus ingresos`
+                            : "Ingresos − gastos"}
+                          {latest.reconciliation_status === "no_cuadra" && (
+                            <Link to="/statements" className="badge-warn">El extracto no cuadra: revísalo</Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
               <div className="row g-3 mb-4">
                 <div className="col-md-8">
                   <div className="chart-card">
-                    <div className="chart-card-header">
-                      <div>
-                        <div className="chart-title">Evolución de liquidez</div>
-                        <div className="chart-sub">Últimos 14 días - Saldo agregado de todos tus bancos</div>
+                    {series.length >= 2 ? (
+                      <>
+                        <div className="chart-card-header">
+                          <div>
+                            <div className="chart-title">Evolución de tu saldo</div>
+                            <div className="chart-sub">
+                              {latest.bank_name || "Último extracto"} · {periodo} · saldo al cierre de cada día
+                            </div>
+                          </div>
+                          <div className="chart-total">{euros(series[series.length - 1].balance)}</div>
+                        </div>
+                        <MiniChart series={series} />
+                        <div className="chart-axis">
+                          <span>{fechaCorta(series[0].date)}</span>
+                          <span>{fechaCorta(series[series.length - 1].date)}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="chart-empty">
+                        <div className="chart-title">Evolución de tu saldo</div>
+                        <p>
+                          {latest
+                            ? "Tu último extracto no muestra saldos, así que no podemos dibujar la evolución."
+                            : "Sube el extracto de tu banco y verás aquí cómo evoluciona tu saldo día a día, junto a tus ingresos y gastos."}
+                        </p>
+                        <Link to="/statements" className="wallet-add-btn">Subir extracto</Link>
                       </div>
-                      <div className="chart-total">{fmt(totalLiquidity)}</div>
-                    </div>
-                    <MiniChart totalLiquidity={totalLiquidity} />
+                    )}
                   </div>
                 </div>
 
@@ -461,6 +576,51 @@ export function Dashboard() {
                   </div>
                 </div>
               </div>
+
+              {latest && (
+                <div className="row g-3 mb-4">
+                  <div className="col-md-6">
+                    <div className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <div className="chart-title">Ingresos vs gastos por mes</div>
+                          <div className="chart-sub">Según tus extractos subidos</div>
+                        </div>
+                        <div className="bars-legend">
+                          <span><i className="dot pos" />Ingresos</span>
+                          <span><i className="dot neg" />Gastos</span>
+                        </div>
+                      </div>
+                      <MonthlyBars monthly={summary.monthly} />
+                    </div>
+                  </div>
+
+                  <div className="col-md-6">
+                    <div className="chart-card">
+                      <div className="chart-title">Mayores gastos</div>
+                      <div className="chart-sub">{periodo}</div>
+                      {summary.top_expenses.length === 0 ? (
+                        <p className="dash-empty">No hay gastos en este periodo.</p>
+                      ) : (
+                        summary.top_expenses.map((t) => <MovementRow key={t.id} t={t} />)
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="col-12">
+                    <div className="chart-card">
+                      <div className="chart-card-header">
+                        <div>
+                          <div className="chart-title">Últimos movimientos</div>
+                          <div className="chart-sub">De todos tus extractos</div>
+                        </div>
+                        <Link to="/statements" className="wallet-add-btn">Ver extractos</Link>
+                      </div>
+                      {summary.recent.map((t) => <MovementRow key={t.id} t={t} />)}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div className="section-title">Activos destacados</div>
 

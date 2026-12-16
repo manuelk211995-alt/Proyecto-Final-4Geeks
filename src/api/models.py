@@ -91,3 +91,67 @@ class Favorite(db.Model):
             "asset_name": self.asset_name,
             "asset_type": self.asset_type
         }
+
+# EXTRACTOS BANCARIOS (PDF)
+
+
+class Statement(db.Model):
+    """Extracto bancario subido en PDF y leído con IA."""
+    __tablename__ = 'statements'
+    __table_args__ = (db.UniqueConstraint('user_id', 'file_hash', name='uq_statement_user_hash'),)
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    # Huella SHA-256 del PDF: si se sube el mismo archivo no se vuelve a llamar a la IA
+    file_hash = db.Column(db.String(64), nullable=False)
+    file_name = db.Column(db.String(255), nullable=True)
+    bank_name = db.Column(db.String(80), nullable=True)
+    period_start = db.Column(db.Date, nullable=True)
+    period_end = db.Column(db.Date, nullable=True)
+    # Dinero en Numeric (no Float) para no perder céntimos por redondeo
+    opening_balance = db.Column(db.Numeric(14, 2), nullable=True)
+    closing_balance = db.Column(db.Numeric(14, 2), nullable=True)
+    # Resultado de la conciliación: "cuadra", "no_cuadra" o "sin_saldos"
+    reconciliation_status = db.Column(db.String(20), nullable=False)
+    difference = db.Column(db.Numeric(14, 2), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    transactions = db.relationship("Transaction", back_populates="statement",
+                                   cascade="all, delete-orphan", order_by="Transaction.date")
+
+    def serialize(self):
+        money = lambda v: float(v) if v is not None else None
+        return {
+            "id": self.id,
+            "file_name": self.file_name,
+            "bank_name": self.bank_name,
+            "period_start": self.period_start.isoformat() if self.period_start else None,
+            "period_end": self.period_end.isoformat() if self.period_end else None,
+            "opening_balance": money(self.opening_balance),
+            "closing_balance": money(self.closing_balance),
+            "reconciliation_status": self.reconciliation_status,
+            "difference": money(self.difference),
+            "created_at": self.created_at.isoformat() if self.created_at else None,
+            "transactions": [t.serialize() for t in self.transactions],
+        }
+
+
+class Transaction(db.Model):
+    """Movimiento de un extracto. Importe negativo = gasto, positivo = ingreso."""
+    __tablename__ = 'transactions'
+    id = db.Column(db.Integer, primary_key=True)
+    statement_id = db.Column(db.Integer, db.ForeignKey('statements.id'), nullable=False)
+    date = db.Column(db.Date, nullable=False)
+    description = db.Column(db.String(255), nullable=False)
+    amount = db.Column(db.Numeric(14, 2), nullable=False)
+
+    statement = db.relationship("Statement", back_populates="transactions")
+
+    def serialize(self):
+        return {
+            "id": self.id,
+            "date": self.date.isoformat(),
+            "description": self.description,
+            "amount": float(self.amount),
+            "type": "ingreso" if self.amount >= 0 else "gasto",
+        }
